@@ -16,3 +16,32 @@ export interface LedgerEntry {
   quantity: number;
   counterparty: string; // なしは空文字
 }
+
+export interface Item {
+  id: string; name: string; category: string;
+  listPrice: number | null; memo: string; createdAt: string;
+}
+
+export interface Character {
+  name: string; startingCL: number; currentCL: number;
+  wealthy: boolean; debtHellCount: 0 | 1 | 2; merchantEnabled: boolean;
+  worldTraderSLv: 0 | 1 | 2 | 3;
+}
+
+export interface Settings { saleRatePercent: number | null }
+
+export interface DomainData {
+  character: Character | null;
+  settings: Settings;
+  items: Item[];
+  ledger: LedgerEntry[];
+}
+
+export interface PersistedState {
+  schemaVersion: 1;
+  revision: number;
+  nextSeq: number;
+  data: DomainData;
+  // undoStack: Operation[]; // タスク5（ChangeSet）で足す
+  // redoStack: Operation[];
+}
